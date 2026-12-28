@@ -1,0 +1,253 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Peekbazar - Publish Produce / शेतमाल नोंदणी</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "inverse-primary": "#88d982",
+              "on-secondary-fixed-variant": "#07521d",
+              "tertiary-container": "#726e5c",
+              "on-secondary-container": "#2e7238",
+              "on-primary-container": "#cbffc2",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#1e1c0e",
+              "on-surface-variant": "#40493d",
+              "on-error": "#ffffff",
+              "surface-container-highest": "#d9e3f6",
+              "on-tertiary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "surface": "#f8f9ff",
+              "surface-container-high": "#dee9fc",
+              "surface-container-low": "#eff4ff",
+              "primary-fixed": "#a3f69c",
+              "outline": "#707a6c",
+              "tertiary-fixed": "#e9e2cc",
+              "tertiary-fixed-dim": "#ccc6b1",
+              "outline-variant": "#bfcaba",
+              "secondary-fixed": "#abf4ac",
+              "on-tertiary-fixed-variant": "#4a4737",
+              "error-container": "#ffdad6",
+              "primary-fixed-dim": "#88d982",
+              "surface-variant": "#d9e3f6",
+              "on-primary": "#ffffff",
+              "background": "#f8f9ff",
+              "error": "#ba1a1a",
+              "secondary": "#286b33",
+              "secondary-container": "#abf4ac",
+              "on-background": "#121c2a",
+              "inverse-on-surface": "#eaf1ff",
+              "surface-container": "#e6eeff",
+              "on-primary-fixed": "#002204",
+              "surface-bright": "#f8f9ff",
+              "on-surface": "#121c2a",
+              "primary": "#0d631b",
+              "inverse-surface": "#27313f",
+              "on-secondary-fixed": "#002107",
+              "on-tertiary-container": "#f8f1db",
+              "surface-tint": "#1b6d24",
+              "on-primary-fixed-variant": "#005312",
+              "secondary-fixed-dim": "#90d792",
+              "primary-container": "#2e7d32",
+              "on-error-container": "#93000a",
+              "surface-dim": "#d0dbed",
+              "tertiary": "#595645"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "space-lg": "1.5rem",
+              "gutter": "1rem",
+              "space-sm": "0.5rem",
+              "space-md": "1rem",
+              "space-xs": "0.25rem",
+              "space-xl": "2rem",
+              "margin": "1rem"
+            },
+            "fontFamily": {
+              "headline-lg": ["Plus Jakarta Sans"],
+              "body-md": ["Plus Jakarta Sans"],
+              "headline-md": ["Plus Jakarta Sans"],
+              "label-sm": ["Plus Jakarta Sans"],
+              "label-md": ["Plus Jakarta Sans"],
+              "body-sm": ["Plus Jakarta Sans"],
+              "label-lg": ["Plus Jakarta Sans"],
+              "body-lg": ["Plus Jakarta Sans"],
+              "headline-xl": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+              "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+              "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+              "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+              "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+              "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+              "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+              "label-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+              "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+              "headline-xl": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased pb-28">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface-container flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center space-x-3">
+<button class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-all" onclick="history.back()">
+<span class="material-symbols-outlined text-primary text-2xl">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-headline-md text-primary dark:text-inverse-primary">Publish Produce / शेतमाल नोंदणी</h1>
+</div>
+<div class="flex items-center">
+<button class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-primary text-2xl">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Form Container -->
+<main class="max-w-xl mx-auto px-4 py-6">
+<form class="space-y-6" onsubmit="event.preventDefault(); alert('Listing Published Successfully!');">
+<!-- Crop Name -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm">
+<label class="block text-label-lg font-label-lg text-on-surface mb-2">Crop Name / पिकाचे नाव <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full h-12 px-3 bg-surface border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary text-base" required="">
+<option disabled="" selected="" value="">Select Crop / पीक निवडा</option>
+<option value="onion">Onion / कांदा</option>
+<option value="tomato">Tomato / टोमॅटो</option>
+<option value="wheat">Wheat / गहू</option>
+<option value="cotton">Cotton / कापूस</option>
+<option value="soybean">Soybean / सोयाबीन</option>
+<option value="pomegranate">Pomegranate / डाळिंब</option>
+</select>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Choose the primary agricultural produce you want to sell.</p>
+</div>
+<!-- Quantity Available -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm">
+<label class="block text-label-lg font-label-lg text-on-surface mb-2">Quantity Available / उपलब्ध साठा <span class="text-error">*</span></label>
+<div class="flex space-x-2">
+<input class="flex-1 h-12 px-3 bg-surface border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary text-base" min="1" placeholder="Enter quantity / प्रमाण प्रविष्ट करा" required="" type="number"/>
+<select class="w-36 h-12 px-3 bg-surface border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary text-base">
+<option value="quintal">Quintals / क्विंटल</option>
+<option value="kg">Kg / किलो</option>
+<option value="tonne">Tonnes / टन</option>
+</select>
+</div>
+</div>
+<!-- Asking Price -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm">
+<label class="block text-label-lg font-label-lg text-on-surface mb-2">Asking Price / अपेक्षीत किंमत <span class="text-error">*</span></label>
+<div class="flex space-x-2">
+<div class="relative flex-1">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant font-bold">₹</span>
+<input class="w-full h-12 pl-8 pr-3 bg-surface border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary text-base" min="1" placeholder="Expected price / अपेक्षीत दर" required="" type="number"/>
+</div>
+<select class="w-36 h-12 px-3 bg-surface border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary text-base">
+<option value="per_quintal">per Quintal / प्रति क्विंटल</option>
+<option value="per_kg">per Kg / प्रति किलो</option>
+</select>
+</div>
+</div>
+<!-- Location -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm space-y-4">
+<label class="block text-label-lg font-label-lg text-on-surface">Location / ठिकाण <span class="text-error">*</span></label>
+<div>
+<label class="block text-label-sm text-on-surface-variant mb-1">District / जिल्हा</label>
+<select class="w-full h-12 px-3 bg-surface border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary text-base" required="">
+<option disabled="" selected="" value="">Select District / जिल्हा निवडा</option>
+<option value="nashik">Nashik / नाशिक</option>
+<option value="pune">Pune / पुणे</option>
+<option value="ahmednagar">Ahmednagar / अहिल्यानगर</option>
+<option value="solapur">Solapur / सोलापूर</option>
+<option value="nagpur">Nagpur / नागपूर</option>
+</select>
+</div>
+<div>
+<label class="block text-label-sm text-on-surface-variant mb-1">Village / गाव</label>
+<input class="w-full h-12 px-3 bg-surface border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary text-base" placeholder="Enter village name / गावाचे नाव प्रविष्ट करा" required="" type="text"/>
+</div>
+</div>
+<!-- Seller Details -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm space-y-4">
+<label class="block text-label-lg font-label-lg text-on-surface">Seller Details / शेतकरी तपशील <span class="text-error">*</span></label>
+<div>
+<label class="block text-label-sm text-on-surface-variant mb-1">Seller Name / शेतकऱ्याचे नाव</label>
+<input class="w-full h-12 px-3 bg-surface border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary text-base" placeholder="Full name / संपूर्ण नाव" required="" type="text"/>
+</div>
+<div>
+<label class="block text-label-sm text-on-surface-variant mb-1">Mobile Number / मोबाईल नंबर</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant">+91</span>
+<input class="w-full h-12 pl-12 pr-3 bg-surface border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary text-base" pattern="[0-9]{10}" placeholder="9876543210" required="" type="tel"/>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">We will send verification updates via SMS/WhatsApp.</p>
+</div>
+</div>
+<!-- Produce Photo Upload -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm">
+<label class="block text-label-lg font-label-lg text-on-surface mb-2">Produce Photo / पिकाचा फोटो</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-6 text-center hover:border-primary transition-all cursor-pointer bg-surface">
+<div class="w-12 h-12 mx-auto bg-primary-container text-on-primary-container rounded-full flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-2xl">photo_camera</span>
+</div>
+<p class="text-body-md font-medium text-on-surface">Click to upload photo / फोटो अपलोड करण्यासाठी क्लिक करा</p>
+<p class="text-body-sm text-on-surface-variant mt-1">Clear photos help buyers assess quality instantly.</p>
+</div>
+</div>
+<!-- Optional Description -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm">
+<label class="block text-label-lg font-label-lg text-on-surface mb-2">Optional Description / अधिक माहिती</label>
+<textarea class="w-full p-3 bg-surface border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary text-base" placeholder="Quality notes, organic status, harvest date... / गुणवत्तेची नोंद, सेंद्रिय स्थिती, काढणीची तारीख..." rows="3"></textarea>
+</div>
+<!-- Sticky Submit Bottom Action Bar -->
+<div class="fixed bottom-16 left-0 w-full bg-surface dark:bg-inverse-surface px-4 py-3 shadow-lg border-t border-outline-variant flex justify-center z-40">
+<button class="w-full max-xl h-12 bg-primary text-on-primary font-bold rounded-xl shadow-md hover:bg-surface-tint transition-all flex items-center justify-center space-x-2 text-base" type="submit">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Publish Listing / शेतमाल प्रकाशित करा</span>
+</button>
+</div>
+</form>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface dark:bg-inverse-surface shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-label-sm font-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="text-label-sm font-label-sm font-bold">Sell</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined">list</span>
+<span class="text-label-sm font-label-sm">Listings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

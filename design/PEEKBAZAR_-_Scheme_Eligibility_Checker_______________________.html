@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scheme Eligibility Checker / योजना पात्रता तपासणी - Peekbazar</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed": "#1e1c0e",
+            "secondary-container": "#abf4ac",
+            "surface-container-low": "#eff4ff",
+            "primary": "#0d631b",
+            "error-container": "#ffdad6",
+            "tertiary": "#595645",
+            "tertiary-container": "#726e5c",
+            "on-surface-variant": "#40493d",
+            "surface-container-high": "#dee9fc",
+            "on-error": "#ffffff",
+            "outline": "#707a6c",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#002204",
+            "surface-bright": "#f8f9ff",
+            "inverse-surface": "#27313f",
+            "on-primary": "#ffffff",
+            "primary-container": "#2e7d32",
+            "on-secondary-fixed-variant": "#07521d",
+            "on-background": "#121c2a",
+            "secondary-fixed-dim": "#90d792",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#2e7238",
+            "secondary": "#286b33",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#ccc6b1",
+            "inverse-primary": "#88d982",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed": "#e9e2cc",
+            "surface-container-highest": "#d9e3f6",
+            "on-tertiary-fixed-variant": "#4a4737",
+            "surface-container": "#e6eeff",
+            "surface": "#f8f9ff",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#bfcaba",
+            "primary-fixed": "#a3f69c",
+            "surface-variant": "#d9e3f6",
+            "surface-tint": "#1b6d24",
+            "on-tertiary-container": "#f8f1db",
+            "on-secondary-fixed": "#002107",
+            "primary-fixed-dim": "#88d982",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#abf4ac",
+            "on-primary-fixed-variant": "#005312",
+            "surface-dim": "#d0dbed",
+            "on-primary-container": "#cbffc2",
+            "background": "#f8f9ff",
+            "on-surface": "#121c2a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-xl": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col pb-24">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface-container flex justify-between items-center w-full px-4 py-3 shadow-sm">
+<div class="flex items-center gap-3">
+<button class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-all" onclick="history.back()">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<div>
+<h1 class="text-headline-md font-headline-md text-primary dark:text-inverse-primary">Scheme Eligibility / योजना पात्रता</h1>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 max-w-2xl w-full mx-auto p-4 space-y-6">
+<!-- Intro Banner -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">verified</span>
+<div>
+<h2 class="text-label-lg font-label-lg text-on-surface">Scheme Eligibility Checker / योजना पात्रता तपासणी</h2>
+<p class="text-body-sm text-on-surface-variant mt-1">Check your eligibility for government agricultural subsidies instantly. / सरकारी कृषी अनुदानासाठी तुमची पात्रता त्वरित तपासा.</p>
+</div>
+</div>
+<!-- Scheme Selection Card -->
+<div class="bg-surface dark:bg-surface-container border border-outline-variant rounded-xl p-4 shadow-sm space-y-3">
+<label class="block text-label-md font-label-md text-on-surface">Select Scheme / योजना निवडा</label>
+<div class="relative">
+<select class="w-full h-12 px-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary appearance-none">
+<option selected="">PM Kusum Solar Pump Yojana / पीएम कुसुम सौर पंप योजना</option>
+<option>PM-Kisan Samman Nidhi / पीएम-किसान सन्मान निधी</option>
+<option>Pradhan Mantri Fasal Bima Yojana / प्रधानमंत्री पीक विमा योजना</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Questionnaire Form -->
+<div class="bg-surface dark:bg-surface-container border border-outline-variant rounded-xl p-4 shadow-sm space-y-6">
+<!-- Land Ownership -->
+<div class="space-y-2">
+<label class="block text-label-md font-label-md text-on-surface">Land Ownership (शेतजमीन मालकी)</label>
+<div class="grid grid-cols-3 gap-2">
+<label class="border border-outline-variant rounded-lg p-3 text-center cursor-pointer hover:border-primary transition-all flex flex-col items-center justify-center">
+<input checked="" class="text-primary focus:ring-primary mb-1" name="ownership" type="radio"/>
+<span class="text-body-sm font-medium text-on-surface">Landowner<br/><span class="text-xs text-on-surface-variant">मालक</span></span>
+</label>
+<label class="border border-outline-variant rounded-lg p-3 text-center cursor-pointer hover:border-primary transition-all flex flex-col items-center justify-center">
+<input class="text-primary focus:ring-primary mb-1" name="ownership" type="radio"/>
+<span class="text-body-sm font-medium text-on-surface">Tenant<br/><span class="text-xs text-on-surface-variant">कुळे/भाडेकरू</span></span>
+</label>
+<label class="border border-outline-variant rounded-lg p-3 text-center cursor-pointer hover:border-primary transition-all flex flex-col items-center justify-center">
+<input class="text-primary focus:ring-primary mb-1" name="ownership" type="radio"/>
+<span class="text-body-sm font-medium text-on-surface">Labourer<br/><span class="text-xs text-on-surface-variant">शेतमजूर</span></span>
+</label>
+</div>
+</div>
+<!-- Cultivable Land Area -->
+<div class="space-y-2">
+<label class="block text-label-md font-label-md text-on-surface">Cultivable Land Area in Acres (लागवडीयोग्य शेतजमीन - एकरमध्ये)</label>
+<div class="flex items-center">
+<button class="w-12 h-12 bg-surface-container border border-outline-variant rounded-l-lg flex items-center justify-center text-on-surface hover:bg-surface-dim" onclick="decrementLand()" type="button">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<input class="flex-1 h-12 text-center border-t border-b border-outline-variant bg-surface-container-lowest text-on-surface font-semibold text-lg" id="land-area" min="0" step="0.5" type="number" value="2.5"/>
+<button class="w-12 h-12 bg-surface-container border border-outline-variant rounded-r-lg flex items-center justify-center text-on-surface hover:bg-surface-dim" onclick="incrementLand()" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Irrigation Source -->
+<div class="space-y-2">
+<label class="block text-label-md font-label-md text-on-surface">Irrigation Source (पाण्याचा स्त्रोत)</label>
+<div class="grid grid-cols-2 gap-2">
+<label class="flex items-center space-x-3 p-3 border border-outline-variant rounded-lg hover:border-primary cursor-pointer">
+<input checked="" class="w-5 h-5 text-primary rounded border-outline focus:ring-primary" type="checkbox"/>
+<span class="text-body-md text-on-surface">Borewell / बोरवेल</span>
+</label>
+<label class="flex items-center space-x-3 p-3 border border-outline-variant rounded-lg hover:border-primary cursor-pointer">
+<input class="w-5 h-5 text-primary rounded border-outline focus:ring-primary" type="checkbox"/>
+<span class="text-body-md text-on-surface">Open Well / विहीर</span>
+</label>
+<label class="flex items-center space-x-3 p-3 border border-outline-variant rounded-lg hover:border-primary cursor-pointer">
+<input class="w-5 h-5 text-primary rounded border-outline focus:ring-primary" type="checkbox"/>
+<span class="text-body-md text-on-surface">Canal / कालवा</span>
+</label>
+<label class="flex items-center space-x-3 p-3 border border-outline-variant rounded-lg hover:border-primary cursor-pointer">
+<input class="w-5 h-5 text-primary rounded border-outline focus:ring-primary" type="checkbox"/>
+<span class="text-body-md text-on-surface">Rainfed / जिरायत</span>
+</label>
+</div>
+</div>
+<!-- Aadhaar Linkage -->
+<div class="flex items-center justify-between p-3 border border-outline-variant rounded-lg">
+<div>
+<span class="block text-label-md font-label-md text-on-surface">Aadhaar Card Linkage Status</span>
+<span class="text-body-sm text-on-surface-variant">आधार कार्ड बँक आणि जमिनीशी संलग्न आहे का?</span>
+</div>
+<div class="flex items-center gap-2">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Bank Account with DBT -->
+<div class="flex items-center justify-between p-3 border border-outline-variant rounded-lg">
+<div>
+<span class="block text-label-md font-label-md text-on-surface">Bank Account with DBT Enabled</span>
+<span class="text-body-sm text-on-surface-variant">डीबीटी सक्षम बँक खाते उपलब्ध आहे का?</span>
+</div>
+<div class="flex items-center gap-2">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Check Eligibility Button -->
+<button class="w-full h-12 bg-primary text-on-primary font-label-lg rounded-xl flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-all" onclick="document.getElementById('result-box').classList.remove('hidden'); window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});">
+<span class="material-symbols-outlined">rule</span>
+      Check Eligibility / पात्रता तपासा
+    </button>
+<!-- Instant Eligibility Result Box (Hidden by default, shown on click) -->
+<div class="hidden bg-secondary-container border border-outline-variant rounded-xl p-5 space-y-4 shadow-lg transition-all" id="result-box">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-4xl">celebration</span>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-secondary-container">Congratulations! You are eligible for up to 90% subsidy</h3>
+<p class="text-body-md text-on-surface-variant mt-1">अभिनंदन! तुम्ही ९०% अनुदानासाठी पात्र आहात (PM Kusum Solar Pump Yojana).</p>
+</div>
+</div>
+<div class="bg-surface rounded-lg p-3 text-body-sm text-on-surface space-y-1">
+<div class="flex justify-between"><span>Estimated Subsidy / अंदाजे अनुदान:</span> <strong class="text-primary">₹1,45,000</strong></div>
+<div class="flex justify-between"><span>Farmer Contribution / शेतकराचा हिस्सा:</span> <strong>₹35,000</strong></div>
+<div class="flex justify-between"><span>Required Documents / आवश्यक कागदपत्रे:</span> <strong>7/12, Aadhaar, Bank Passbook</strong></div>
+</div>
+<button class="w-full h-12 bg-primary text-on-primary font-label-lg rounded-xl flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-all" onclick="alert('Proceeding to application portal...')">
+<span class="material-symbols-outlined">arrow_forward</span>
+        Proceed to Apply / अर्ज करण्यासाठी पुढे जा
+      </button>
+</div>
+</main>
+<!-- Persistent 5-tab mobile bottom navigation bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface dark:bg-inverse-surface border-t border-outline-variant shadow-lg dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container transition-all rounded-2xl" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container transition-all rounded-2xl" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-label-sm font-label-sm mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container transition-all rounded-2xl" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-label-sm font-label-sm mt-1">Sell</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container transition-all rounded-2xl" href="#">
+<span class="material-symbols-outlined">list</span>
+<span class="text-label-sm font-label-sm mt-1">Listings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container transition-all rounded-2xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<script>
+    function incrementLand() {
+      const input = document.getElementById('land-area');
+      let val = parseFloat(input.value) || 0;
+      input.value = (val + 0.5).toFixed(1);
+    }
+    function decrementLand() {
+      const input = document.getElementById('land-area');
+      let val = parseFloat(input.value) || 0;
+      if (val >= 0.5) {
+        input.value = (val - 0.5).toFixed(1);
+      }
+    }
+  </script>
+</body></html>

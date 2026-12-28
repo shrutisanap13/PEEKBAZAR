@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Peekbazar - Application Success</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#07521d",
+            "surface-variant": "#d9e3f6",
+            "surface": "#f8f9ff",
+            "surface-dim": "#d0dbed",
+            "on-primary-fixed": "#002204",
+            "on-tertiary": "#ffffff",
+            "surface-container-highest": "#d9e3f6",
+            "surface-bright": "#f8f9ff",
+            "secondary-container": "#abf4ac",
+            "on-secondary-container": "#2e7238",
+            "tertiary-fixed-dim": "#ccc6b1",
+            "surface-tint": "#1b6d24",
+            "tertiary-fixed": "#e9e2cc",
+            "tertiary": "#595645",
+            "on-background": "#121c2a",
+            "outline": "#707a6c",
+            "inverse-on-surface": "#eaf1ff",
+            "on-surface-variant": "#40493d",
+            "inverse-surface": "#27313f",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#005312",
+            "on-error": "#ffffff",
+            "outline-variant": "#bfcaba",
+            "secondary-fixed": "#abf4ac",
+            "tertiary-container": "#726e5c",
+            "on-tertiary-fixed-variant": "#4a4737",
+            "surface-container-high": "#dee9fc",
+            "secondary": "#286b33",
+            "primary-fixed": "#a3f69c",
+            "error-container": "#ffdad6",
+            "surface-container": "#e6eeff",
+            "secondary-fixed-dim": "#90d792",
+            "primary": "#0d631b",
+            "primary-container": "#2e7d32",
+            "on-secondary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#88d982",
+            "on-surface": "#121c2a",
+            "background": "#f8f9ff",
+            "primary-fixed-dim": "#88d982",
+            "on-tertiary-fixed": "#1e1c0e",
+            "surface-container-low": "#eff4ff",
+            "on-secondary-fixed": "#002107",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#f8f1db",
+            "on-primary-container": "#cbffc2",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-xl": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "label-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface-container flex justify-between items-center w-full px-4 py-3 shadow-sm">
+<div class="flex items-center space-x-3">
+<button class="p-2 rounded-full hover:bg-surface-container transition-all duration-200">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<div>
+<h1 class="text-headline-md font-headline-md text-primary dark:text-inverse-primary">Peekbazar</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Application Success / अर्ज पोचपावती</p>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<button class="p-2 rounded-full hover:bg-surface-container transition-all duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-2xl mx-auto px-4 py-6 space-y-6">
+<!-- Success Checkmark Banner -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 text-center shadow-sm">
+<div class="w-16 h-16 mx-auto mb-4 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-primary mb-1">Application Submitted Successfully!</h2>
+<p class="text-headline-md font-headline-md text-on-surface-variant mb-4">अर्ज यशस्वीरित्या सबमिट झाला आहे!</p>
+<div class="inline-flex items-center px-3 py-1 bg-surface-container rounded-full text-label-md font-label-md text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary mr-2 animate-pulse"></span>
+        Status: Under Review / तपासणी सुरू आहे
+      </div>
+</div>
+<!-- Application Reference Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm space-y-4">
+<div class="flex justify-between items-center border-b border-outline-variant pb-3">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Application Ref No / अर्ज संदर्भ क्र.</p>
+<p class="text-headline-md font-headline-md text-on-surface">PB-SCH-2025-8942</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-3xl">verified</span>
+</div>
+<div class="grid grid-cols-2 gap-4 text-body-md">
+<div>
+<span class="text-on-surface-variant block text-label-sm">Submission Date / तारीख</span>
+<span class="font-medium text-on-surface">24 Oct 2023, 03:45 PM</span>
+</div>
+<div>
+<span class="text-on-surface-variant block text-label-sm">Scheme Type / योजनेचा प्रकार</span>
+<span class="font-medium text-on-surface">Solar Subsidy / सौर अनुदान</span>
+</div>
+</div>
+</div>
+<!-- Summary of Submitted Details -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm space-y-4">
+<h3 class="text-headline-md font-headline-md text-on-surface flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary">description</span>
+<span>Application Summary / अर्जाचा तपशील</span>
+</h3>
+<div class="space-y-3 divide-y divide-outline-variant">
+<div class="pt-2 flex justify-between">
+<span class="text-on-surface-variant">Scheme Name / योजनेचे नाव</span>
+<span class="font-semibold text-on-surface text-right">PM Kusum Solar Pump Yojana<br/><span class="text-xs text-on-surface-variant">पीएम कुसुम सौर पंप योजना</span></span>
+</div>
+<div class="pt-3 flex justify-between">
+<span class="text-on-surface-variant">Applicant Name / अर्जदाराचे नाव</span>
+<span class="font-semibold text-on-surface">Rajesh Ganpatrao Patil</span>
+</div>
+<div class="pt-3 flex justify-between">
+<span class="text-on-surface-variant">District, Taluka / जिल्हा, तालुका</span>
+<span class="font-semibold text-on-surface">Nashik, Malegaon / नाशिक, मालेगाव</span>
+</div>
+</div>
+<!-- Uploaded Documents Checklist -->
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<h4 class="text-label-lg font-label-lg text-on-surface mb-3">Uploaded Documents / अपलोड केलेली कागदपत्रे</h4>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex items-center space-x-2 p-2 bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-md font-label-md text-on-surface">7/12 Extract (७/१२)</span>
+</div>
+<div class="flex items-center space-x-2 p-2 bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-md font-label-md text-on-surface">8A Document (८अ)</span>
+</div>
+<div class="flex items-center space-x-2 p-2 bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-md font-label-md text-on-surface">Aadhaar Card (आधार)</span>
+</div>
+<div class="flex items-center space-x-2 p-2 bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-md font-label-md text-on-surface">Bank Passbook (पासबुक)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Next Steps / Timeline tracker -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm space-y-4">
+<h3 class="text-headline-md font-headline-md text-on-surface flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary">timeline</span>
+<span>Application Timeline / अर्जाचा प्रवास</span>
+</h3>
+<div class="space-y-4 relative pl-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-outline-variant">
+<!-- Step 1 -->
+<div class="relative flex items-start space-x-3">
+<div class="absolute -left-6 mt-0.5 w-5 h-5 bg-primary text-on-primary rounded-full flex items-center justify-center text-xs">✓</div>
+<div>
+<p class="text-label-lg font-label-lg text-on-surface">Step 1: Application Submitted / अर्ज सबमिट केला</p>
+<p class="text-body-sm text-on-surface-variant">Completed on 24 Oct 2023</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative flex items-start space-x-3">
+<div class="absolute -left-6 mt-0.5 w-5 h-5 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center text-xs font-bold">2</div>
+<div>
+<p class="text-label-lg font-label-lg text-primary font-semibold">Step 2: Officer Verification / अधिकारी तपासणी</p>
+<p class="text-body-sm text-on-surface-variant">In Progress - Document validation underway / कागदपत्र तपासणी सुरू आहे</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative flex items-start space-x-3">
+<div class="absolute -left-6 mt-0.5 w-5 h-5 bg-surface-container text-on-surface-variant rounded-full flex items-center justify-center text-xs">3</div>
+<div>
+<p class="text-label-lg font-label-lg text-on-surface-variant">Step 3: Approval &amp; Subsidy Disbursement / मंजூरी आणि अनुदान वाटप</p>
+<p class="text-body-sm text-on-surface-variant">Pending completion of step 2</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="space-y-3 pt-2">
+<button class="w-full bg-primary text-on-primary font-label-lg py-3 px-4 rounded-xl flex items-center justify-center space-x-2 hover:bg-surface-tint transition-all duration-200 shadow-sm">
+<span class="material-symbols-outlined">download</span>
+<span>Download PDF Receipt / पावती डाउनलोड करा</span>
+</button>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-surface-container-low border border-primary text-primary font-label-lg py-3 px-4 rounded-xl flex items-center justify-center space-x-2 hover:bg-surface-container transition-all duration-200">
+<span class="material-symbols-outlined">track_changes</span>
+<span>Track Status / स्टेटस</span>
+</button>
+<button class="bg-surface-container-low border border-outline-variant text-on-surface font-label-lg py-3 px-4 rounded-xl flex items-center justify-center space-x-2 hover:bg-surface-container transition-all duration-200">
+<span class="material-symbols-outlined">home</span>
+<span>Home / होम</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface dark:bg-inverse-surface shadow-lg dark:shadow-none md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-label-sm font-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-label-sm font-label-sm">Sell</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">list</span>
+<span class="text-label-sm font-label-sm">Listings</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-label-sm font-label-sm font-bold">Profile</span>
+</a>
+</nav>
+</body></html>

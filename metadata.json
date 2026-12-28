@@ -1,0 +1,6 @@
+{
+  "name": "Peekbazar",
+  "description": "Direct farmer-to-buyer agricultural marketplace with bilingual Marathi and English support, live negotiation, order tracking, UPI payments, government scheme applications, and admin moderation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

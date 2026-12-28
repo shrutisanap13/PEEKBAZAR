@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Peekbazar - Order Details &amp; Tracking</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#286b33",
+            "on-tertiary-fixed-variant": "#4a4737",
+            "on-secondary-fixed": "#002107",
+            "on-secondary-fixed-variant": "#07521d",
+            "outline": "#707a6c",
+            "primary-fixed-dim": "#88d982",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#121c2a",
+            "surface-container-highest": "#d9e3f6",
+            "secondary-fixed": "#abf4ac",
+            "on-primary": "#ffffff",
+            "on-background": "#121c2a",
+            "surface-variant": "#d9e3f6",
+            "error-container": "#ffdad6",
+            "surface-dim": "#d0dbed",
+            "surface-container-low": "#eff4ff",
+            "background": "#f8f9ff",
+            "tertiary": "#595645",
+            "tertiary-fixed-dim": "#ccc6b1",
+            "error": "#ba1a1a",
+            "surface-container": "#e6eeff",
+            "on-primary-fixed-variant": "#005312",
+            "inverse-primary": "#88d982",
+            "primary-container": "#2e7d32",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-fixed": "#a3f69c",
+            "tertiary-container": "#726e5c",
+            "surface-container-high": "#dee9fc",
+            "inverse-surface": "#27313f",
+            "outline-variant": "#bfcaba",
+            "surface": "#f8f9ff",
+            "surface-tint": "#1b6d24",
+            "on-tertiary-fixed": "#1e1c0e",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#cbffc2",
+            "secondary-fixed-dim": "#90d792",
+            "surface-bright": "#f8f9ff",
+            "on-primary-fixed": "#002204",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed": "#e9e2cc",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#2e7238",
+            "primary": "#0d631b",
+            "on-error": "#ffffff",
+            "secondary-container": "#abf4ac",
+            "on-tertiary-container": "#f8f1db",
+            "on-surface-variant": "#40493d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-xl": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased pb-24">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface-container flex justify-between items-center w-full px-4 py-3 shadow-sm">
+<div class="flex items-center gap-3">
+<button aria-label="Back" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">Order Details / ऑर्डर तपशील</h1>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-all relative">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="max-w-md mx-auto px-4 py-4 space-y-4">
+<!-- Order Status Header -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-label-sm text-on-surface-variant font-medium">Order ID / ऑर्डर आयडी</span>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">#PB-88392</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-label-sm font-label-sm font-bold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          Completed / पूर्ण झालेली
+        </span>
+</div>
+<div class="flex justify-between items-center text-body-sm text-on-surface-variant border-t border-outline-variant pt-2">
+<span>Date / दिनांक: <strong>24 Oct 2023</strong></span>
+<span>Paid via / पेमेंट: <strong>UPI</strong></span>
+</div>
+</section>
+<!-- Order Tracking Timeline -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-4">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-4">Order Tracking / ऑर्डर ट्रॅकिंग</h3>
+<div class="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-primary-container">
+<!-- Step 1 -->
+<div class="relative">
+<span class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold">✓</span>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface font-bold">Order Placed / ऑर्डर दिली</h4>
+<p class="text-body-sm text-on-surface-variant">24 Oct 2023, 10:30 AM</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative">
+<span class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold">✓</span>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface font-bold">Producer Confirmed / उत्पादकाकडून निश्चित</h4>
+<p class="text-body-sm text-on-surface-variant">24 Oct 2023, 11:15 AM</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative">
+<span class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold">✓</span>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface font-bold">Loaded &amp; Dispatched / टेम्पोमध्ये लोड केली</h4>
+<p class="text-body-sm text-on-surface-variant">25 Oct 2023, 06:00 AM</p>
+<div class="mt-3 bg-surface p-3 rounded-xl border border-outline-variant text-body-sm overflow-hidden relative">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm font-bold text-primary bg-primary-container/20 px-2.5 py-0.5 rounded-full">Live Transport / लाईव्ह ट्रान्सपोर्ट</span>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">ETA: 45 mins</span>
+</div>
+<div class="h-32 w-full bg-surface-container rounded-lg relative overflow-hidden flex items-center justify-center border border-outline-variant">
+<div class="absolute inset-0 opacity-20 bg-[radial-gradient(#2e7d32_1px,transparent_1px)] [background-size:12px_12px]"></div>
+<svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<path d="M 20 80 Q 120 20, 280 90" fill="none" stroke="#2e7d32" stroke-dasharray="6 4" stroke-width="3"></path>
+</svg>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-2xl bg-primary-fixed p-1 rounded-full shadow-md animate-pulse">local_shipping</span>
+<span class="bg-surface px-2 py-0.5 rounded shadow text-[10px] font-bold text-on-surface mt-1">MH-15-AB-1234</span>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between">
+<div>
+<p class="font-medium text-on-surface">Driver: Ramesh</p>
+<p class="text-xs text-on-surface-variant">Tata 407 • 12 km away</p>
+</div>
+<a class="bg-primary text-on-primary px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 hover:bg-surface-tint transition-all" href="tel:+919876512345">
+<span class="material-symbols-outlined text-sm">call</span> Call Driver
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative">
+<span class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold">✓</span>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface font-bold">Delivered &amp; Verified / वितरित आणि सत्यापित</h4>
+<p class="text-body-sm text-on-surface-variant">26 Oct 2023, 02:30 PM - Lasalgaon Mandi</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Produce Details Card -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-4 space-y-4">
+<h3 class="text-headline-md font-headline-md text-on-surface">Produce Details / मालाचा तपशील</h3>
+<div class="flex gap-4 items-center">
+<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A vibrant macro photograph of freshly harvested Nashik Red Onions stacked in clean crates, showcasing their glossy crimson skin and crisp root structures under natural morning sunlight in a well-maintained agricultural warehouse setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLVPaeZ0kBQ433KEcRWUWiZIbBBPyA4pLeGaJRVWXE6BGf8ghfkXWtFIYy7LjYhA89ymKtpRHfsVKesvTXxMsR774jSYl6JxOEei3z4Lebctvqr4x9vVoxZbz-4woBme-QTtzIcc5WPyUgdNGj5M6M_AHfABqEauZXNIWM0XkddSGzIfaF8jMSysR_oYVpaZh51TtcM7h1DWfG6vk1pZ5lxbGTvBNIXDOfHI0cPxan"/>
+</div>
+<div>
+<h4 class="text-label-lg font-label-lg font-bold text-on-surface">Nashik Red Onion / नाशिक लाल कांदा</h4>
+<p class="text-body-sm text-on-surface-variant">50 Quintals (Grade A-1 Premium)</p>
+<p class="text-body-sm font-medium text-primary mt-1">₹2,200 / Quintal</p>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-3 space-y-1.5 text-body-md">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Subtotal / उपबेरीज (50 Q):</span>
+<span class="font-medium text-on-surface">₹1,10,000</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Transport / वाहतूक खर्च:</span>
+<span class="font-medium text-on-surface">₹15,000</span>
+</div>
+<div class="flex justify-between pt-2 border-t border-outline-variant text-headline-md font-bold text-primary">
+<span>Grand Total / एकूण रक्कम:</span>
+<span>₹1,25,000</span>
+</div>
+</div>
+</section>
+<!-- Producer Details Card -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-4 space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-label-sm text-on-surface-variant font-medium">Producer / उत्पादक</span>
+<h3 class="text-headline-md font-headline-md text-on-surface">Vitthalrao Deshmukh</h3>
+<p class="text-body-sm text-on-surface-variant">Lasalgaon / लासलगाव</p>
+</div>
+<span class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full text-label-sm font-bold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+          Verified
+        </span>
+</div>
+<div class="flex gap-2 pt-2">
+<button class="flex-1 bg-primary text-on-primary py-2 px-4 rounded-lg text-label-md font-bold flex items-center justify-center gap-2 hover:bg-surface-tint transition-all">
+<span class="material-symbols-outlined text-sm">call</span> Call Producer
+        </button>
+<button class="flex-1 bg-surface border border-outline text-on-surface py-2 px-4 rounded-lg text-label-md font-bold flex items-center justify-center gap-2 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-sm">chat</span> WhatsApp
+        </button>
+</div>
+</section>
+<!-- Delivery & Logistics Section -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-4 space-y-3">
+<h3 class="text-headline-md font-headline-md text-on-surface">Delivery &amp; Logistics / वितरण आणि लॉजिस्टिक्स</h3>
+<div class="space-y-2 text-body-md">
+<div>
+<span class="text-label-sm text-on-surface-variant font-medium">Delivery Address / पत्ता</span>
+<p class="text-on-surface">APMC Market Yard, Gala No. 42, Nashik Wholesale Mandi, Maharashtra - 422003</p>
+</div>
+<div>
+<span class="text-label-sm text-on-surface-variant font-medium">Vehicle Info / वाहन माहिती</span>
+<p class="text-on-surface font-mono font-bold">MH-15-AB-1234 (Tata 407)</p>
+</div>
+</div>
+</section>
+<!-- Action Footer Buttons -->
+<section class="space-y-2 pt-2">
+<button class="w-full bg-primary text-on-primary py-3 px-4 rounded-xl text-label-lg font-bold flex items-center justify-center gap-2 shadow-sm hover:bg-surface-tint transition-all">
+<span class="material-symbols-outlined">download</span> Download Invoice / चलन डाउनलोड करा
+      </button>
+<div class="grid grid-cols-2 gap-2">
+<button class="bg-surface border border-outline text-on-surface py-2.5 px-4 rounded-xl text-label-md font-bold flex items-center justify-center gap-1.5 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">help</span> Get Support
+        </button>
+<button class="bg-surface border border-outline text-on-surface py-2.5 px-4 rounded-xl text-label-md font-bold flex items-center justify-center gap-1.5 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">replay</span> Reorder
+        </button>
+</div>
+</section>
+</main>
+<!-- Persistent Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface dark:bg-inverse-surface border-t border-outline-variant shadow-lg dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-label-sm mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-label-sm mt-1">Sell</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">list</span>
+<span class="text-label-sm mt-1 font-bold">Listings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

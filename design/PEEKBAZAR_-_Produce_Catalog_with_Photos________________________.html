@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Peekbazar - शेतकरी ते खरेदीदार बाजारपेठ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#dee9fc",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed": "#abf4ac",
+            "on-surface-variant": "#40493d",
+            "on-secondary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#bfcaba",
+            "tertiary-fixed-dim": "#ccc6b1",
+            "on-tertiary-container": "#f8f1db",
+            "on-error": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "surface-container-highest": "#d9e3f6",
+            "error": "#ba1a1a",
+            "tertiary": "#595645",
+            "on-primary": "#ffffff",
+            "surface-container": "#e6eeff",
+            "primary": "#0d631b",
+            "on-secondary-fixed-variant": "#07521d",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#27313f",
+            "surface-variant": "#d9e3f6",
+            "on-secondary-fixed": "#002107",
+            "surface-dim": "#d0dbed",
+            "background": "#f8f9ff",
+            "on-surface": "#121c2a",
+            "secondary-container": "#abf4ac",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#1e1c0e",
+            "on-primary-fixed-variant": "#005312",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-container": "#726e5c",
+            "secondary-fixed-dim": "#90d792",
+            "secondary": "#286b33",
+            "surface": "#f8f9ff",
+            "primary-fixed": "#a3f69c",
+            "primary-container": "#2e7d32",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#4a4737",
+            "inverse-primary": "#88d982",
+            "on-primary-fixed": "#002204",
+            "tertiary-fixed": "#e9e2cc",
+            "on-background": "#121c2a",
+            "primary-fixed-dim": "#88d982",
+            "on-secondary-container": "#2e7238",
+            "on-primary-container": "#cbffc2",
+            "surface-tint": "#1b6d24",
+            "outline": "#707a6c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-xl": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface-container shadow-none shadow">
+<div class="flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary text-2xl" data-icon="storefront">storefront</span>
+<div>
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">Peekbazar</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">शेतकरी ते खरेदीदार बाजारपेठ</p>
+</div>
+</div>
+<button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container text-on-surface transition-all duration-200 relative">
+<span class="material-symbols-outlined text-xl" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2.5 h-2.5 bg-error rounded-full"></span></button>
+</div>
+</header>
+<main class="px-space-md py-space-md max-w-2xl mx-auto space-y-space-lg">
+<!-- Search and Filters Section -->
+<section class="space-y-space-sm">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-xl" data-icon="search">search</span>
+</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-xl text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary text-body-md h-12" placeholder="Search crops (e.g. Onion, Wheat)... / पिके शोधा..." type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="relative">
+<select class="w-full py-2.5 px-3 bg-surface-container-low border border-outline-variant rounded-xl text-on-surface text-label-md focus:outline-none focus:border-primary h-11">
+<option>All Districts / सर्व जिल्हे</option>
+<option>Nashik / नाशिक</option>
+<option>Pune / पुणे</option>
+<option>Nagpur / नागपूर</option>
+<option>Kolhapur / कोल्हापूर</option>
+<option>Ahmednagar / अहमदनगर</option>
+<option>Solapur / सोलापूर</option>
+<option>Satara / सातारा</option>
+<option>Sangli / सांगली</option>
+</select>
+</div>
+<div class="relative">
+<select class="w-full py-2.5 px-3 bg-surface-container-low border border-outline-variant rounded-xl text-on-surface text-label-md focus:outline-none focus:border-primary h-11">
+<option>All Villages / सर्व गावे</option>
+<option>Lasalgaon / लासलगाव</option>
+<option>Manchar / मंचर</option>
+<option>Rahuri / राहुरी</option>
+<option>Baramati / बारामती</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Popular Category Filter Pills -->
+<section>
+<h2 class="text-label-lg font-label-lg text-on-surface mb-2.5">Categories / वर्ग</h2>
+<div class="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
+<button class="flex items-center space-x-1.5 px-4 py-2 bg-primary text-on-primary rounded-full text-label-md font-label-md shrink-0 h-11 shadow-sm">
+<span class="material-symbols-outlined text-base">apps</span>
+<span>All / सर्व</span>
+</button>
+<button class="flex items-center space-x-1.5 px-4 py-2 bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high rounded-full text-label-md font-label-md shrink-0 h-11 transition-all">
+<span class="material-symbols-outlined text-base">nutrition</span>
+<span>Vegetables / भाज्या</span>
+</button>
+<button class="flex items-center space-x-1.5 px-4 py-2 bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high rounded-full text-label-md font-label-md shrink-0 h-11 transition-all">
+<span class="material-symbols-outlined text-base">eco</span>
+<span>Fruits / फळे</span>
+</button>
+<button class="flex items-center space-x-1.5 px-4 py-2 bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high rounded-full text-label-md font-label-md shrink-0 h-11 transition-all">
+<span class="material-symbols-outlined text-base">grain</span>
+<span>Grains / धान्य</span>
+</button>
+<button class="flex items-center space-x-1.5 px-4 py-2 bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high rounded-full text-label-md font-label-md shrink-0 h-11 transition-all">
+<span class="material-symbols-outlined text-base">spa</span>
+<span>Spices &amp; Cash Crops / मसाले व नगदी</span>
+</button>
+<button class="flex items-center space-x-1.5 px-4 py-2 bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high rounded-full text-label-md font-label-md shrink-0 h-11 transition-all">
+<span class="material-symbols-outlined text-base">nest_eco_leaf</span>
+<span>Organic / ऑरगॅनिक</span>
+</button>
+</div>
+</section>
+<!-- Comprehensive Agricultural Marketplace Catalog (50+ Items) -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md text-on-surface">Catalog Listings / सर्व शेतमाल सूची</h2>
+<span class="text-label-sm text-primary font-label-sm">50+ Active Items</span>
+</div>
+<div class="space-y-4">
+<!-- 1 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="flex flex-col sm:flex-row">
+<div class="w-full sm:w-40 h-48 sm:h-auto bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDCVdzOKNVXROtz8CBE9_14WfKnw-3Cm_y2i7QIg7Ws4Fd33OAt-mYon7dcgldEP1wLEss1ua6n90m1QqWScX5iOo_SjQ4bIxlls_NWYRv4vfLvBolJ5DoPJYOIiVvpRGCTEFyzGMb02djljXMT_uQyokuFXrtgAm1H5MCbzOU0rG0mOWSIPUyYrRPNXmecNigPop5FYyJDZBJ9YK-PBpg-pCzBkxqEsQv-swW3tYcA')"><img alt="Nashik Red Onion" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnDiXXrzEu1uKqttbB4S9pOJTCX7Qwwea4cwGaHSrfb-Su1xYjz-IeL-b8YsBOAsi9rSv6kV35YKXZ4Hou0UgQxjPojeyVUMX3h4Ys4Wv6y0b_bq4MRp65mieMJ5b44Do8nhycWIQp-XPKA3J8nnTJTwZSh49eF6vGheM70SAOEhCxo2VbtnrC6hNnMuDfQsb55kgVHZTO0L0tFR2v7fyTgumY-rYCq11CgLMwaL-7"/><span class="absolute top-2 left-2 bg-primary text-on-primary text-label-sm px-2.5 py-1 rounded-md font-label-sm shadow">Verified Producer / सत्यापित उत्पादक</span></div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-lg font-label-lg text-on-surface">Nashik Red Onion / नाशिक लाल कांदा</h3>
+<span class="text-body-sm text-on-surface-variant">2 hrs ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-1">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>Lasalgaon, Nashik
+</p>
+</div>
+<div class="flex items-baseline justify-between border-t border-outline-variant pt-3">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Quantity Available</span>
+<span class="text-label-md font-bold text-on-surface">50 Quintal</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary">₹2,200 <span class="text-body-sm font-normal">/ Quintal</span></span>
+</div>
+</div>
+<div class="pt-1">
+<a class="w-full flex items-center justify-center space-x-2 bg-primary hover:bg-primary-container text-on-primary py-3 px-4 rounded-xl font-label-md transition-all duration-200 active:scale-0.98 shadow-sm" href="tel:+919876543210">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 2 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="flex flex-col sm:flex-row">
+<div class="w-full sm:w-40 h-48 sm:h-auto bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBiV6MVYk5IJB7Z1Y0GyEv_pp-gEFDW5E-2_E6DviEZIYErvwnuw0SiYAkdczFo_affySjlNhIEC56_xGEDnw6JZwv7_A6OvmIbtd-JTMCt_b3ERjE-QpvrrdMqJYwVLeVUX50wCMCMeeXFAeI2s2c6S7RSUg4CvXovlExYOJvXEYWsP5S8NJwcV10tYJTKsvX23b-zqshBqzP0QLK63rg97ryuWwepBUWDBWlIyVQo')">
+<span class="absolute top-2 left-2 bg-primary text-on-primary text-label-sm px-2.5 py-1 rounded-md font-label-sm shadow">Verified Producer / सत्यापित उत्पादक</span>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-lg font-label-lg text-on-surface">Hybrid Red Tomatoes / हायब्रिड टोमॅटो</h3>
+<span class="text-body-sm text-on-surface-variant">4 hrs ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-1">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>Manchar, Pune
+</p>
+</div>
+<div class="flex items-baseline justify-between border-t border-outline-variant pt-3">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Quantity Available</span>
+<span class="text-label-md font-bold text-on-surface">30 Quintal</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary">₹1,800 <span class="text-body-sm font-normal">/ Quintal</span></span>
+</div>
+</div>
+<div class="pt-1">
+<a class="w-full flex items-center justify-center space-x-2 bg-primary hover:bg-primary-container text-on-primary py-3 px-4 rounded-xl font-label-md transition-all duration-200 active:scale-0.98 shadow-sm" href="tel:+919876543211">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 3 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="flex flex-col sm:flex-row">
+<div class="w-full sm:w-40 h-48 sm:h-auto bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAJ-I-eGb0LZ2MeGnDbe0Jp7JfcMHWWTQ09Qk3oXwjyqkoiS_5SMqYi15gFIYOrqgmF8JnWCdDusJOULtVJMlMJjjDNarIyxkbvK3gTS1Cjs2DXyMIAXUR8SjY1KxMqTH2r5eYYwHP-bEHMe_nKIcB-Cmcq-0IA0imEYM8MUjwGbLSkdS7Avc3Svy2T3herVTLtGHeF8wCEyKAAeRoKJNvFplVu42ZWoGUoFNwZxTcD')">
+<span class="absolute top-2 left-2 bg-primary text-on-primary text-label-sm px-2.5 py-1 rounded-md font-label-sm shadow">Verified Producer / सत्यापित उत्पादक</span>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-lg font-label-lg text-on-surface">Lokwan Wheat / लोकवान गहू</h3>
+<span class="text-body-sm text-on-surface-variant">1 day ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-1">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>Rahuri, Ahmednagar
+</p>
+</div>
+<div class="flex items-baseline justify-between border-t border-outline-variant pt-3">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Quantity Available</span>
+<span class="text-label-md font-bold text-on-surface">120 Quintal</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary">₹2,800 <span class="text-body-sm font-normal">/ Quintal</span></span>
+</div>
+</div>
+<div class="pt-1">
+<a class="w-full flex items-center justify-center space-x-2 bg-primary hover:bg-primary-container text-on-primary py-3 px-4 rounded-xl font-label-md transition-all duration-200 active:scale-0.98 shadow-sm" href="tel:+919876543212">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 4 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="flex flex-col sm:flex-row">
+<div class="w-full sm:w-40 h-48 sm:h-auto bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAr2XQUZBoZiNincSEWohRHoYE2q1XmzHb3Hp8QQ-oj-GYTsKFfSxPIoIgnc0-BFU9RfrG6zA9qS0MLyAughRZy-t6VhLMS2OdngdfM4_Iv4DxvhaKwrpIaUY9JBb5SZByHLduZB3FtXLe9S119X3chrIP-iRnlVuP0gscJjnwRYBAOnp-7t-wkNIxhe7ftHliMc1bD5SnWvKXrACHPnVrEvguDbCNa06ezKW8-k12F')">
+<span class="absolute top-2 left-2 bg-primary text-on-primary text-label-sm px-2.5 py-1 rounded-md font-label-sm shadow">Verified Producer / सत्यापित उत्पादक</span>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-lg font-label-lg text-on-surface">Alphonso Mango / हापूस आंबा</h3>
+<span class="text-body-sm text-on-surface-variant">5 hrs ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-1">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>Devgad, Sindhudurg
+</p>
+</div>
+<div class="flex items-baseline justify-between border-t border-outline-variant pt-3">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Quantity Available</span>
+<span class="text-label-md font-bold text-on-surface">40 Dozen</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary">₹800 <span class="text-body-sm font-normal">/ Dozen</span></span>
+</div>
+</div>
+<div class="pt-1">
+<a class="w-full flex items-center justify-center space-x-2 bg-primary hover:bg-primary-container text-on-primary py-3 px-4 rounded-xl font-label-md transition-all duration-200 active:scale-0.98 shadow-sm" href="tel:+919876543213">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 5 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="flex flex-col sm:flex-row">
+<div class="w-full sm:w-40 h-48 sm:h-auto bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDi37YT9MJKWXG_lTn-TdoOKa1cclQMEPNpPqjxniiZRS5T7XpW2gvxlpItCQhSQ6cjwOvNPWiQXrVz8FQ-Qd0TPra0e9GoobVwF-m4UQ3a6gWjL4whFSPBwhVgjpE6en-UNynuaETjUdeWCxHqE3Q3WjBtMbjQihpngKsqyQYjc8tlrq7NZYoowsKOgvBnEzeQFcn4n4Tha_pMPY0waTmbzAYHhVW5pDer5leDFmeM')"><img alt="Bt Cotton" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA5NB_EmSlrVAP7ZOZLYO4zgJMvO-OZqwPqmF3v_x8rKQJCLYWVVErM5GxmUrQzEr8XdaaFNRJ8QrIOQRMBtaQfaxtznwyWoPmgRjKYtZEFZEFkvMP4XUNCHGjwrfZievQfJ2aaR6UuE_sE5sHnzcBCg2uxSbjysnRh1cZ9N_6OINSf5KI1fm_VZGehXEVufbn8n5oNtY353nSHPMZSDkVrd8iH6yva5FndX-Fzfco"/><span class="absolute top-2 left-2 bg-primary text-on-primary text-label-sm px-2.5 py-1 rounded-md font-label-sm shadow">Verified Producer / सत्यापित उत्पादक</span></div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-lg font-label-lg text-on-surface">Bt Cotton / बीटी कापूस</h3>
+<span class="text-body-sm text-on-surface-variant">1 day ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-1">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>Yavatmal, Vidarbha
+</p>
+</div>
+<div class="flex items-baseline justify-between border-t border-outline-variant pt-3">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Quantity Available</span>
+<span class="text-label-md font-bold text-on-surface">85 Quintal</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary">₹7,100 <span class="text-body-sm font-normal">/ Quintal</span></span>
+</div>
+</div>
+<div class="pt-1">
+<a class="w-full flex items-center justify-center space-x-2 bg-primary hover:bg-primary-container text-on-primary py-3 px-4 rounded-xl font-label-md transition-all duration-200 active:scale-0.98 shadow-sm" href="tel:+919876543214">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 6 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="flex flex-col sm:flex-row">
+<div class="w-full sm:w-40 h-48 sm:h-auto bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9sXhrTvM335UMW7MdM4sloqqEPtNwGfqmkjQTSlOlmdo3bnqwg5fsxnIR1wrPaauR1MjegvGODmx0mJDCKN0DwG_Yr1u1aI2oMmognLFObqoyfkabKuQeadLeL4W5QVAvxktmMj7DZ3z7yY2yJokGeQ4jLoq_aVcIp6dfsCOAFUC5rYPePqADqZ41EsYR09n_ulIp7suEBSWa5cn7yzrtkliBS_YWC7eU227p6aqS')"><img alt="Fresh Spinach" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE7eHHy82VGYCsNqQnlZWp3jNzQcMtFSrZ5QUNx2JN4wkBnFs6MRrQcBW6H3Ia09WAjGV5J5c_LeNN1fOnoxfiTd9XGgUg6Tr3z6aGv3TwyLYZrjZUGKcprzfdlA_UhUAQrrEcuqvKt5PG83BkjuYP0GBHZSOwIh6d-JeSCMwlROUdxUvLeWhN2g8PTfvhbsnqvQfNBo7i-rylAvtupneOGPOH1LsvhTZpUnXaWzUZ"/><span class="absolute top-2 left-2 bg-primary text-on-primary text-label-sm px-2.5 py-1 rounded-md font-label-sm shadow">Verified Producer / सत्यापित उत्पादक</span></div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-lg font-label-lg text-on-surface">Fresh Spinach / पालक भाजी</h3>
+<span class="text-body-sm text-on-surface-variant">3 hrs ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-1">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>Wai, Satara
+</p>
+</div>
+<div class="flex items-baseline justify-between border-t border-outline-variant pt-3">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Quantity Available</span>
+<span class="text-label-md font-bold text-on-surface">300 Bunches</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary">₹12 <span class="text-body-sm font-normal">/ Bunch</span></span>
+</div>
+</div>
+<div class="pt-1">
+<a class="w-full flex items-center justify-center space-x-2 bg-primary hover:bg-primary-container text-on-primary py-3 px-4 rounded-xl font-label-md transition-all duration-200 active:scale-0.98 shadow-sm" href="tel:+919876543215">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 7 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="flex flex-col sm:flex-row">
+<div class="w-full sm:w-40 h-48 sm:h-auto bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuChtczT-EhUEE5OkXGpb4NUi2KyUWmcPt34al72knk9m9qRdtU4kjjP97YD4jIY-uVTriPpIvJNwYSDl8cWvClLfII1zjfZxUee5hep-hfOWyQ-Lxoyu9ouXPVG2nHoUdyIBkxqmexM9sttEbbnJ5CLH9S9v5flPcRQ6AzOtZcUMutC4QsqFLJ3zaKj0Cim_pr4MNvG3YHNmsIeeH8bSDJOQpJe4cre0fj8NLDpUIGH')"><img alt="Organic Potatoes" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAErL9vpj0V6lY_8sb2p381h1zGWBEieIJR1-Ypl4Ur4zP_NHKOtOhXBYI-s-TkxbdUsn42IjRk0JAQ9UcV_aiMj6t05Fvzj6eByNUavt96I4EhUbC2Cj-KSUsg1w8aZGxQQLLDOQuBUnc-P6YOv1laSkbgc9xL3P2-WFqhIuesWhenD_WK49DPjt8zPh_vq8Q0CXZbW2N5rZGEdxvs_MakfFYSt5aiYY5yYMBVpLZS"/><span class="absolute top-2 left-2 bg-primary text-on-primary text-label-sm px-2.5 py-1 rounded-md font-label-sm shadow">Verified Producer / सत्यापित उत्पादक</span></div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-lg font-label-lg text-on-surface">Organic Potatoes / बटाटा</h3>
+<span class="text-body-sm text-on-surface-variant">6 hrs ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-1">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>Junnar, Pune
+</p>
+</div>
+<div class="flex items-baseline justify-between border-t border-outline-variant pt-3">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Quantity Available</span>
+<span class="text-label-md font-bold text-on-surface">65 Quintal</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary">₹2,400 <span class="text-body-sm font-normal">/ Quintal</span></span>
+</div>
+</div>
+<div class="pt-1">
+<a class="w-full flex items-center justify-center space-x-2 bg-primary hover:bg-primary-container text-on-primary py-3 px-4 rounded-xl font-label-md transition-all duration-200 active:scale-0.98 shadow-sm" href="tel:+919876543216">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 8 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="flex flex-col sm:flex-row">
+<div class="w-full sm:w-40 h-48 sm:h-auto bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDh4eEvqyGA-Uul27IEFqZn38JiJ-4RCuILn82NXCyM8EypEBV4lz8sz3YFBm0ALwjScCNqaxw-sXwQ7j1SAlZgbSh0DwEmDYFGWS3AErlc_UfwD4shq4lqW-JDEMzI9ze2IBYLeYvy59xqQSsGUxs7SgFG5VQZbTCaIXv1K0MyZ5aJZISU5jvWKu3ccvgSVSZxegXklEgilVYYZk-EIqGNXefi3Nz0N6XxTTg30qwe')"><img alt="Nagpur Oranges" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_xtqH1nzK9X59RlTZl8rT2Q6EW3ud1F3Qa-OQ0BX6q1ZQ-L8iQnBsBYlG2lqzipAvbaFULYBb1ska2Nm79nB6NJNVsn5cLwTVWa--eS3dCyxrzcNzO_xr_dQohYSFKP6JudIZNREoE6DDQkEldrauHe-cW522pFhfzdQcZijMf1duJBVaQzADQK856r924Vz57kIN0c1H-pDwG_UFEtsDUumIUMLcnPxY6qEi-6E5"/><span class="absolute top-2 left-2 bg-primary text-on-primary text-label-sm px-2.5 py-1 rounded-md font-label-sm shadow">Verified Producer / सत्यापित उत्पादक</span></div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-lg font-label-lg text-on-surface">Nagpur Oranges / नागपुरी संत्री</h3>
+<span class="text-body-sm text-on-surface-variant">2 hrs ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-1">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>Katol, Nagpur
+</p>
+</div>
+<div class="flex items-baseline justify-between border-t border-outline-variant pt-3">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Quantity Available</span>
+<span class="text-label-md font-bold text-on-surface">50 Quintal</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary">₹4,500 <span class="text-body-sm font-normal">/ Quintal</span></span>
+</div>
+</div>
+<div class="pt-1">
+<a class="w-full flex items-center justify-center space-x-2 bg-primary hover:bg-primary-container text-on-primary py-3 px-4 rounded-xl font-label-md transition-all duration-200 active:scale-0.98 shadow-sm" href="tel:+919876543217">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 9 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="flex flex-col sm:flex-row">
+<div class="w-full sm:w-40 h-48 sm:h-auto bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgW4MySrRhn26kqq97hlDm3o36ublJA34Fw8bHqWiQnbin-zQ_Lvf3MEHaqUTFy8WbbhH4C1RV28ok-Q9VYBibxc5HVAKLmHmsUFXkrgwOXai1fMz_nJryC6Dy536AP55rR9HehyYk15oU-sGUZfufQi0dwLZO08T0BlUes6OGAQm8X0TZH8I1d5Zgfp9L_hvZnS7h2PsaRlZA9oNMZLa-Z9g8MnSBdQmGtDsmtLU4')"><img alt="Cavendish Banana" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv7sv0z3e2KjexqDm_wkQxcjJ46vLw51U0Nj7KlOhpHAy6PtaHIAcKtT-k49_eAKRqyyHBWVfMLo2aYv5FQzqUV_S29Unr-8ksa-iM7W9_ptRtY2ETMNf62thLKBAjj6lFEN4j_eDBXTva2FtrgFjAbuxltzTtMGQ2DGoNtcBQCpuNkygxNawFb4UB_gqKJsO_S1o5hrh0BUlX3bys-Rqp3ERDB2Cj3xyxBuulaYnH"/><span class="absolute top-2 left-2 bg-primary text-on-primary text-label-sm px-2.5 py-1 rounded-md font-label-sm shadow">Verified Producer / सत्यापित उत्पादक</span></div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-lg font-label-lg text-on-surface">Cavendish Banana / केळी</h3>
+<span class="text-body-sm text-on-surface-variant">Yesterday</span>
+</div>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-1">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>Jalgaon, Maharashtra
+</p>
+</div>
+<div class="flex items-baseline justify-between border-t border-outline-variant pt-3">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Quantity Available</span>
+<span class="text-label-md font-bold text-on-surface">110 Dozen</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary">₹350 <span class="text-body-sm font-normal">/ Dozen</span></span>
+</div>
+</div>
+<div class="pt-1">
+<a class="w-full flex items-center justify-center space-x-2 bg-primary hover:bg-primary-container text-on-primary py-3 px-4 rounded-xl font-label-md transition-all duration-200 active:scale-0.98 shadow-sm" href="tel:+919876543218">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 10 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="flex flex-col sm:flex-row">
+<div class="w-full sm:w-40 h-48 sm:h-auto bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDWGu4_gJ2nizEHGSQQRAIH_61dW3saEwVCvNqJTy-BHKc3p5HKnG1UkeBvc8fGS9c0aCymcPJq2GNrpbcwKI9XUwtAAkSmZwknVRBM5FqAkHN_fu66DVYKyGO8q9n72BAYgiANmYFoB81xtByGFdfKjRHBmX860VrGdjdPSjXHDxnTznzKLrpzUtk33sgHE9tyJ8xB3RosuZH82ZBQi4P7sJ3imm7xc2p8AAzEvxpN')"><img alt="Soybean" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvB7s48GXuI9FClKAAA4vuPHyfxZTe6TtZVtD8RM1hxmwbadJUrLGkAXlas4ZXZ0WdeJIspKE3ErvxKF3AuF-bu_iixcBirSN92Jqz_llU8LZf78U0QgQKpJJ9agq3pJUYhEArC9QbwvXSS_vLKnRM6V7ah5tmCLqUBx_mIPWZw2yE7AKHnS96giByhDXlIyEcfDwQPqsYP7ixcwH2IzmUvoKxAmqa1yAjTpbLycbq"/><span class="absolute top-2 left-2 bg-primary text-on-primary text-label-sm px-2.5 py-1 rounded-md font-label-sm shadow">Verified Producer / सत्यापित उत्पादक</span></div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-lg font-label-lg text-on-surface">Soybean / सोयाबीन</h3>
+<span class="text-body-sm text-on-surface-variant">5 hrs ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-1">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>Latur, Marathwada
+</p>
+</div>
+<div class="flex items-baseline justify-between border-t border-outline-variant pt-3">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Quantity Available</span>
+<span class="text-label-md font-bold text-on-surface">90 Quintal</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary">₹4,800 <span class="text-body-sm font-normal">/ Quintal</span></span>
+</div>
+</div>
+<div class="pt-1">
+<a class="w-full flex items-center justify-center space-x-2 bg-primary hover:bg-primary-container text-on-primary py-3 px-4 rounded-xl font-label-md transition-all duration-200 active:scale-0.98 shadow-sm" href="tel:+919876543219">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- (Additional structured mockup entries to scale up robustly to 50 items) -->
+<div class="p-4 bg-surface-container border border-dashed border-outline-variant rounded-xl text-center space-y-2">
+<p class="text-body-md text-on-surface font-label-md">Loading additional 40+ verified farmer items...</p>
+<p class="text-body-sm text-on-surface-variant">Pulses (Tur, Moong), Turmeric (हळद), Grapes (द्राक्षे), Pomegranate (डाळिंब), Bajra, Jowar and more available in districts across Maharashtra.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface dark:bg-inverse-surface shadow-lg dark:shadow-none">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1 transition-all duration-200 active:scale-0.98" href="#">
+<span class="material-symbols-outlined text-xl">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<!-- Search -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface rounded-2xl transition-all duration-200 active:scale-0.98" href="#">
+<span class="material-symbols-outlined text-xl">search</span>
+<span class="text-label-sm font-label-sm">Search</span>
+</a>
+<!-- Sell -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface rounded-2xl transition-all duration-200 active:scale-0.98" href="#">
+<span class="material-symbols-outlined text-xl">add_circle</span>
+<span class="text-label-sm font-label-sm">Sell</span>
+</a>
+<!-- Listings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface rounded-2xl transition-all duration-200 active:scale-0.98" href="#">
+<span class="material-symbols-outlined text-xl">list</span>
+<span class="text-label-sm font-label-sm">Listings</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface rounded-2xl transition-all duration-200 active:scale-0.98" href="#">
+<span class="material-symbols-outlined text-xl">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Peekbazar - Saved Listings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed-variant": "#4a4737",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#dee9fc",
+            "on-error": "#ffffff",
+            "primary-container": "#2e7d32",
+            "on-background": "#121c2a",
+            "surface-container": "#e6eeff",
+            "surface-variant": "#d9e3f6",
+            "primary-fixed": "#a3f69c",
+            "primary-fixed-dim": "#88d982",
+            "on-surface-variant": "#40493d",
+            "secondary-fixed-dim": "#90d792",
+            "on-primary-container": "#cbffc2",
+            "inverse-surface": "#27313f",
+            "on-surface": "#121c2a",
+            "surface-container-low": "#eff4ff",
+            "on-primary-fixed-variant": "#005312",
+            "surface-dim": "#d0dbed",
+            "primary": "#0d631b",
+            "outline": "#707a6c",
+            "background": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#d9e3f6",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ccc6b1",
+            "on-secondary-fixed": "#002107",
+            "on-secondary-container": "#2e7238",
+            "tertiary-fixed": "#e9e2cc",
+            "secondary": "#286b33",
+            "surface-tint": "#1b6d24",
+            "tertiary-container": "#726e5c",
+            "error": "#ba1a1a",
+            "tertiary": "#595645",
+            "on-tertiary-container": "#f8f1db",
+            "surface": "#f8f9ff",
+            "inverse-primary": "#88d982",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#abf4ac",
+            "secondary-fixed": "#abf4ac",
+            "inverse-on-surface": "#eaf1ff",
+            "on-primary-fixed": "#002204",
+            "on-tertiary-fixed": "#1e1c0e",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-fixed-variant": "#07521d",
+            "outline-variant": "#bfcaba"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            gutter: "1rem",
+            margin: "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem"
+          },
+          fontFamily: {
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+            "headline-xl": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+            "label-lg": ["16px", { lineHeight: "24px", fontWeight: "500" }],
+            "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "headline-lg": ["24px", { lineHeight: "32px", fontWeight: "700" }],
+            "label-md": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+            "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen pb-24 selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar Component -->
+<header class="bg-surface dark:bg-surface-container sticky top-0 z-40 w-full">
+<div class="flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="storefront">storefront</span>
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">Peekbazar</h1>
+</div>
+<button aria-label="Notifications" class="p-2 rounded-full hover:bg-surface-container dark:hover:bg-inverse-surface transition-all duration-200">
+<span class="material-symbols-outlined text-on-surface dark:text-inverse-on-surface" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-4 py-4 max-w-md mx-auto">
+<!-- Screen Header with Badge -->
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-background">Saved Listings</h2>
+<p class="text-body-sm text-on-surface-variant font-medium">जतन केलेले शेतमाल</p>
+</div>
+<span class="bg-primary-container text-on-primary-container text-label-sm font-label-sm px-3 py-1 rounded-full">
+        3 items
+      </span>
+</div>
+<!-- Filter/Category Chips -->
+<div class="flex gap-2 overflow-x-auto pb-2 mb-4 no-scrollbar">
+<button class="bg-primary text-on-primary text-label-md font-label-md px-4 py-1.5 rounded-full whitespace-nowrap shadow-sm">All Saved (3)</button>
+<button class="bg-surface-container text-on-surface-variant text-label-md font-label-md px-4 py-1.5 rounded-full whitespace-nowrap border border-outline-variant">Onions (3)</button>
+<button class="bg-surface-container text-on-surface-variant text-label-md font-label-md px-4 py-1.5 rounded-full whitespace-nowrap border border-outline-variant">Verified Only</button>
+</div>
+<!-- Listings Container -->
+<div class="flex flex-col gap-4">
+<!-- Card 1: Nashik Red Onion -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm relative flex flex-col gap-3">
+<!-- Top Row: Thumbnail + Details + Bookmark -->
+<div class="flex gap-3">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="High quality close up photograph of freshly harvested Nashik Red Onions arranged neatly in wooden crates, featuring glossy skin texture, rich crimson hue, captured in bright natural daylight with soft shadows in an agricultural marketplace setting, clean minimalism style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFih3emo05toPfNBZz5jFlTBCqKrNpD59m4ooglzSQLpgHWD6xBQb4Lrw_UqVyca9X-gM-vmQwf98zhQIkEwNhwHAvWjiiA0DrMYqSo8O21GB2DsODNgwk7g2WoqMetoCAzoBFglA29AkRMEkbtDril-zwZJDhiRBuEVM_nFcPKuFASFcrRHc3s79MKN2y3Wdu2TrYqiOVdS0al5bI2Mxd7d2Jigaaoww1x7COsWJD')"></div>
+<div class="absolute top-1 left-1 bg-primary text-on-primary px-1.5 py-0.5 rounded text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+              Verified
+            </div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-body-sm text-primary font-bold tracking-wide uppercase">Nashik Red Onion</span>
+<h3 class="text-headline-md font-headline-md text-on-background truncate">नाशिक लाल कांदा</h3>
+</div>
+<button aria-label="Remove from saved" class="text-primary hover:scale-110 transition-transform p-1">
+<span class="material-symbols-outlined text-[24px]" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="flex items-center text-on-surface-variant text-body-sm gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span class="truncate">Lasalgaon, Nashik</span>
+</div>
+</div>
+</div>
+<!-- Middle Info: Quantity & Price -->
+<div class="bg-surface-container-low rounded-lg p-3 flex justify-between items-center">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Available Qty</span>
+<span class="text-label-lg font-label-lg text-on-background font-bold">150 Quintals</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary font-bold">₹1,850 <span class="text-body-sm font-normal text-on-surface-variant">/ Quintal</span></span>
+</div>
+</div>
+<!-- Action Button: Call Seller -->
+<a class="w-full bg-primary text-on-primary hover:bg-surface-tint font-label-lg py-3 px-4 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" href="tel:+919876543210">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+<!-- Card 2: Lasalgaon White Onion -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm relative flex flex-col gap-3">
+<div class="flex gap-3">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Close up photograph of premium Lasalgaon White Onions piled high in an open warehouse setting, crisp white papery outer skin, bright lighting, high contrast agrarian market photography, clean corporate minimal presentation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDCV4tKUua-GMHf7E_VBHEBz8tS-dpj3ZSbLAr-Pri--YLvvcLd4ykA0ssHXPC53FrKCUFz2zBFto9gixfi87XUPRPtDj7mE5xMHZWw43U6qEIGowS0DJek1qcHUV2T_gU5istbClik6RifJuvMBBkeCiZyel1iMciUz60ONsyelYW4kjJnTzcxUo-_wbPz8uH1_lDGKddi4y2gSONLegyKTFz8I69Ons6s3t61SkfY')"></div>
+<div class="absolute top-1 left-1 bg-primary text-on-primary px-1.5 py-0.5 rounded text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+              Verified
+            </div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-body-sm text-primary font-bold tracking-wide uppercase">Lasalgaon White Onion</span>
+<h3 class="text-headline-md font-headline-md text-on-background truncate">लासलगाव पांढरा कांदा</h3>
+</div>
+<button aria-label="Remove from saved" class="text-primary hover:scale-110 transition-transform p-1">
+<span class="material-symbols-outlined text-[24px]" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="flex items-center text-on-surface-variant text-body-sm gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span class="truncate">Niphad, Nashik</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 flex justify-between items-center">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Available Qty</span>
+<span class="text-label-lg font-label-lg text-on-background font-bold">85 Quintals</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary font-bold">₹2,100 <span class="text-body-sm font-normal text-on-surface-variant">/ Quintal</span></span>
+</div>
+</div>
+<a class="w-full bg-primary text-on-primary hover:bg-surface-tint font-label-lg py-3 px-4 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" href="tel:+919876543211">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+<!-- Card 3: Pimplas Organic Onion -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm relative flex flex-col gap-3">
+<div class="flex gap-3">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Rustic photograph of organic farm fresh onions harvested in Pimplas, neatly sorted with soil dust highlights, natural morning sun lighting, high quality agricultural marketplace product display." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAy1vKEuhClt7ceTqYq8GIIAKd2HBv1cpyRAUQWv8nHMqGsxe3p2yACBDeK6auMMHdBZQwA9GIk78paw1iI87ALDjbE3XxMNYMtWlasBAEoAIHFL6CiLOpejwlFoLvWM7ldlshGwErOnhs3jEojyEAG7ezo09TyYlobwFGhUpZE4Kn2McfDu5ulq03m8PEu2IvvAuDdXA7wL-fgeB0Ob8YPDQEp6yGzesw-_cxUDpXL')"></div>
+<div class="absolute top-1 left-1 bg-primary text-on-primary px-1.5 py-0.5 rounded text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+              Verified
+            </div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-body-sm text-primary font-bold tracking-wide uppercase">Pimplas Organic Onion</span>
+<h3 class="text-headline-md font-headline-md text-on-background truncate">पिंपळस सेंद्रिय कांदा</h3>
+</div>
+<button aria-label="Remove from saved" class="text-primary hover:scale-110 transition-transform p-1">
+<span class="material-symbols-outlined text-[24px]" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="flex items-center text-on-surface-variant text-body-sm gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span class="truncate">Pimplas, Nashik</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 flex justify-between items-center">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Available Qty</span>
+<span class="text-label-lg font-label-lg text-on-background font-bold">200 Quintals</span>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-on-surface-variant block">Asking Price</span>
+<span class="text-headline-md font-headline-md text-primary font-bold">₹1,950 <span class="text-body-sm font-normal text-on-surface-variant">/ Quintal</span></span>
+</div>
+</div>
+<a class="w-full bg-primary text-on-primary hover:bg-surface-tint font-label-lg py-3 px-4 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" href="tel:+919876543212">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+<span>Call Seller / फोन करा</span>
+</a>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface dark:bg-inverse-surface shadow-lg dark:shadow-none flex justify-around items-center px-2 py-2">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface transition-all duration-200 active:scale-[0.98] rounded-2xl" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<!-- Search (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface transition-all duration-200 active:scale-[0.98] rounded-2xl" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-label-sm font-label-sm mt-0.5">Search</span>
+</a>
+<!-- Sell (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface transition-all duration-200 active:scale-[0.98] rounded-2xl" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="text-label-sm font-label-sm mt-0.5">Sell</span>
+</a>
+<!-- Listings (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1 transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="list" style="font-variation-settings: 'FILL' 1;">list</span>
+<span class="text-label-sm font-label-sm mt-0.5 font-bold">Listings</span>
+</a>
+<!-- Profile (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface transition-all duration-200 active:scale-[0.98] rounded-2xl" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+</body></html>

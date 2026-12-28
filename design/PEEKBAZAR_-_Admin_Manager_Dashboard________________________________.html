@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PEEKBAZAR - Admin Manager Dashboard / प्रशासकीय व्यवस्थापक डॅशबोर्ड</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#27313f",
+            "on-primary-fixed": "#002204",
+            "on-tertiary-container": "#f8f1db",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#40493d",
+            "surface-bright": "#f8f9ff",
+            "surface-container-high": "#dee9fc",
+            "on-tertiary-fixed": "#1e1c0e",
+            "surface-dim": "#d0dbed",
+            "on-tertiary-fixed-variant": "#4a4737",
+            "surface-tint": "#1b6d24",
+            "tertiary": "#595645",
+            "on-error-container": "#93000a",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#abf4ac",
+            "secondary": "#286b33",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-fixed-dim": "#88d982",
+            "on-secondary-fixed": "#002107",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#abf4ac",
+            "background": "#f8f9ff",
+            "on-secondary-container": "#2e7238",
+            "outline-variant": "#bfcaba",
+            "surface-container-low": "#eff4ff",
+            "primary-container": "#2e7d32",
+            "error": "#ba1a1a",
+            "surface-container-highest": "#d9e3f6",
+            "secondary-fixed-dim": "#90d792",
+            "on-secondary-fixed-variant": "#07521d",
+            "on-surface": "#121c2a",
+            "primary-fixed": "#a3f69c",
+            "tertiary-container": "#726e5c",
+            "tertiary-fixed-dim": "#ccc6b1",
+            "on-background": "#121c2a",
+            "surface-variant": "#d9e3f6",
+            "surface-container": "#e6eeff",
+            "on-primary-fixed-variant": "#005312",
+            "tertiary-fixed": "#e9e2cc",
+            "primary": "#0d631b",
+            "surface": "#f8f9ff",
+            "outline": "#707a6c",
+            "surface-container-lowest": "#ffffff",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#88d982",
+            "on-primary-container": "#cbffc2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "headline-xl": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased pb-24">
+<!-- TopAppBar Component -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface-container w-full flex justify-between items-center px-4 py-3">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of an agricultural manager in a clean light-mode office setting wearing professional attire with a warm, trustworthy expression. The scene is illuminated by soft, natural daylight highlighting a modern agrarian corporate aesthetic with crisp details and a neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF5Ei7xxf2xPmHn3L1siWO2AQzfEEpoy_v9F9AeUH-iom58H0A8r-dxRMdCK6adg3m72TP5vQZtgOme80B5xpFM-RC5p8aSfFNkA2Kd4MPYwTlAh6f6fTrS7fAU2jOP6ptEAtdyOwKALWh3e-AtiVcaFzaqsfISi0Y7UGMtPs4xg-_5Ij93TMTfyhSH9DlGjJ5sx-x83lr_R4nH_fkbZHVtJVrMSSmkNdJcbvg32UO"/>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md text-primary dark:text-inverse-primary tracking-tight">Peekbazar Admin</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">प्रशासकीय डॅशबोर्ड</p>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<button aria-label="Notifications" class="p-2 rounded-full hover:bg-surface-container text-on-surface transition-all duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+<button aria-label="Storefront" class="p-2 rounded-full hover:bg-surface-container text-on-surface transition-all duration-200">
+<span class="material-symbols-outlined text-primary">storefront</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-md mx-auto px-4 py-4 space-y-6">
+<!-- Section Header Bilingual -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-background">Platform Overview</h2>
+<p class="text-body-sm text-on-surface-variant">प्लॅटफॉर्म प्रमुख निर्देशक आणि आकडेवारी</p>
+</div>
+<span class="text-label-sm px-2.5 py-1 bg-secondary-container text-on-secondary-container rounded-full font-medium">Live / थेट</span>
+</div>
+<!-- 2. Platform Key Metrics Overview -->
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-primary text-2xl">agriculture</span>
+<span class="text-xs text-primary font-bold bg-primary-fixed/30 px-1.5 py-0.5 rounded">+12%</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-background">24,580</h3>
+<p class="text-body-sm text-on-surface-variant">Total Farmers / एकूण शेतकरी</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-secondary text-2xl">shopping_cart</span>
+<span class="text-xs text-secondary font-bold bg-secondary-container px-1.5 py-0.5 rounded">+8%</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-background">8,420</h3>
+<p class="text-body-sm text-on-surface-variant">Total Buyers / एकूण खरेदीदार</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-tertiary text-2xl">inventory_2</span>
+<span class="text-xs text-on-surface-variant bg-surface-variant px-1.5 py-0.5 rounded">Active</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-background">1,245</h3>
+<p class="text-body-sm text-on-surface-variant">Active Listings / सक्रिय सूची</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-error text-2xl">assignment_late</span>
+<span class="text-xs text-error font-bold bg-error-container px-1.5 py-0.5 rounded">Urgent</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-background">38</h3>
+<p class="text-body-sm text-on-surface-variant">Pending Schemes / प्रलंबित योजना</p>
+</div>
+</div>
+</div>
+<!-- Today's Volume Banner -->
+<div class="bg-primary-container text-on-primary-container p-4 rounded-xl shadow-md flex items-center justify-between">
+<div>
+<p class="text-label-sm font-label-sm opacity-90">Today's Total Volume / आजची एकूण उलाढाल</p>
+<h3 class="text-headline-lg font-headline-lg mt-0.5">₹ 48,25,400</h3>
+<p class="text-body-sm opacity-80 mt-1">142 tons successfully traded across markets</p>
+</div>
+<div class="p-3 bg-white/10 rounded-full">
+<span class="material-symbols-outlined text-4xl text-on-primary-container">trending_up</span>
+</div>
+</div>
+<!-- 3. Moderation & Approvals Queue -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-background">Moderation Queue</h2>
+<p class="text-body-sm text-on-surface-variant">मंजुरी आणि पडताळणी रांग</p>
+</div>
+<span class="text-xs bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-bold">12 Pending</span>
+</div>
+<!-- Item 1: Produce Listing -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 space-y-3 shadow-sm">
+<div class="flex items-center space-x-3">
+<div class="w-14 h-14 rounded-lg bg-surface-variant overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close-up high-resolution photograph of fresh organic Alphonso mangoes arranged neatly in a wooden agricultural crate under bright, warm natural sunlight. The image showcases vibrant yellow-orange gradients and clean textures, reflecting a professional agricultural marketplace standard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRP0iWjoGIpF23dtsTH6E02fWmgK4_x5yGG38UcyurF39Rzkw9IFOLWyz_d6ZjPH60CZ2VPxoFfOwWM78IAicuswK_fMzc8ZQfopVoM_gCYG9zWh1Kcfayjsbzfg3LkQQuvxIelrFKFLiXxJJi8RoEufAg0rqN-oBObTo4IG7xLXOuU2rTMS8m_-9MTuNQ0zHh8_1detSZh4hezdPA_vTT0vSWJilOCyFyPvXhTYnX"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-label-lg font-label-lg text-on-background truncate">Organic Alphonso Mangoes / हापूस आंबा</h4>
+<span class="text-xs bg-surface-variant px-2 py-0.5 rounded text-on-surface-variant">Listing #4921</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate">Farmer: Ramesh Patil (Ratnagiri)</p>
+<p class="text-label-sm font-label-sm text-primary font-semibold mt-0.5">₹ 600 / dozen • 500 boxes</p>
+</div>
+</div>
+<div class="flex space-x-2 pt-1 border-t border-outline-variant/20">
+<button class="flex-1 bg-primary text-on-primary py-2 rounded-lg text-label-md font-label-md hover:bg-primary/90 transition-all">Approve / मंजूर करा</button>
+<button class="flex-1 bg-surface-variant text-on-surface-variant py-2 rounded-lg text-label-md font-label-md hover:bg-surface-variant/80 transition-all">Reject / नाकारा</button>
+</div>
+</div>
+<!-- Item 2: Government Scheme Application -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 space-y-3 shadow-sm">
+<div class="flex items-center space-x-3">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/50 flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined text-2xl">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-label-lg font-label-lg text-on-background truncate">Solar Pump Subsidy / सौर पंप अनुदान</h4>
+<span class="text-xs bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded">Scheme</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate">Applicant: Sunita Deshmukh (Satara)</p>
+<p class="text-label-sm font-label-sm text-secondary font-semibold mt-0.5">Subsidy Claim: ₹ 1,45,000</p>
+</div>
+</div>
+<div class="flex space-x-2 pt-1 border-t border-outline-variant/20">
+<button class="flex-1 bg-secondary text-on-secondary py-2 rounded-lg text-label-md font-label-md hover:bg-secondary/90 transition-all">Verify &amp; Grant / तपासा</button>
+<button class="flex-1 bg-surface-variant text-on-surface-variant py-2 rounded-lg text-label-md font-label-md hover:bg-surface-variant/80 transition-all">Review / पुनरावलोकन</button>
+</div>
+</div>
+</div>
+<!-- 4. Quick Management Actions -->
+<div class="space-y-3">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-background">Quick Management</h2>
+<p class="text-body-sm text-on-surface-variant">द्रुत व्यवस्थापन कृती</p>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 text-left hover:bg-surface-container transition-all flex flex-col justify-between group">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/30 text-primary flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">group</span>
+</div>
+<div>
+<h4 class="text-label-lg font-label-lg text-on-background">User Mgmt</h4>
+<p class="text-body-sm text-on-surface-variant">वापरकर्ता व्यवस्थापन</p>
+</div>
+</button>
+<button class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 text-left hover:bg-surface-container transition-all flex flex-col justify-between group">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/30 text-secondary flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<h4 class="text-label-lg font-label-lg text-on-background">Subsidy Check</h4>
+<p class="text-body-sm text-on-surface-variant">अनुदान पडताळणी</p>
+</div>
+</button>
+<button class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 text-left hover:bg-surface-container transition-all flex flex-col justify-between group">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-tertiary flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<div>
+<h4 class="text-label-lg font-label-lg text-on-background">Price Monitor</h4>
+<p class="text-body-sm text-on-surface-variant">किमत निरीक्षण</p>
+</div>
+</button>
+<button class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 text-left hover:bg-surface-container transition-all flex flex-col justify-between group">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<div>
+<h4 class="text-label-lg font-label-lg text-on-background">Dispute Res.</h4>
+<p class="text-body-sm text-on-surface-variant">तक्रार निवारण</p>
+</div>
+</button>
+</div>
+</div>
+<!-- 5. Recent System Activity Log -->
+<div class="space-y-3">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-background">System Activity Log</h2>
+<p class="text-body-sm text-on-surface-variant">अलीकडील प्रणाली क्रियाकलाप नोंद</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 divide-y divide-outline-variant/20">
+<div class="p-3 flex items-start space-x-3">
+<span class="material-symbols-outlined text-primary mt-0.5">check_circle</span>
+<div class="flex-1">
+<p class="text-label-md font-label-md text-on-background">Listing Approved by Admin</p>
+<p class="text-body-sm text-on-surface-variant">Wheat Grade A approved for Nashik hub.</p>
+<span class="text-xs text-outline font-medium">10 mins ago</span>
+</div>
+</div>
+<div class="p-3 flex items-start space-x-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">person_add</span>
+<div class="flex-1">
+<p class="text-label-md font-label-md text-on-background">New FPO Registered</p>
+<p class="text-body-sm text-on-surface-variant">Sahyadri Agro Producers joined the network.</p>
+<span class="text-xs text-outline font-medium">42 mins ago</span>
+</div>
+</div>
+<div class="p-3 flex items-start space-x-3">
+<span class="material-symbols-outlined text-tertiary mt-0.5">payments</span>
+<div class="flex-1">
+<p class="text-label-md font-label-md text-on-background">Subsidy Disbursed</p>
+<p class="text-body-sm text-on-surface-variant">₹ 50,000 transferred to 12 verified farmers.</p>
+<span class="text-xs text-outline font-medium">2 hours ago</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- 6. Persistent Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface dark:bg-inverse-surface shadow-lg dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface rounded-2xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface rounded-2xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-label-sm font-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface rounded-2xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-label-sm font-label-sm">Sell</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-inverse-surface rounded-2xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">list</span>
+<span class="text-label-sm font-label-sm">Listings</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1 scale-0.98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-label-sm font-label-sm font-bold">Profile</span>
+</a>
+</nav>
+</body></html>
