@@ -2,7 +2,7 @@
 FROM node:22-slim AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN npm install 
 COPY . .
 RUN npm run build
 
@@ -11,7 +11,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3001
 COPY package*.json ./
-RUN npm ci --omit=dev && npm install --no-save tsx
+RUN npm install --omit=dev && npm install --no-save tsx
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/server ./server
 COPY --from=builder /app/src/data/seed.ts ./src/data/seed.ts
